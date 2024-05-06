@@ -1,3 +1,52 @@
+# Método `btn` - Clase `Directivas`
+
+## Descripción
+
+La función `btn` es un método en la clase `Directivas` definido en el archivo `directivas.php`. Este método se encarga de crear un botón en base a los parámetros provistos y validar ciertos datos necesarios para su correcta creación.
+
+## Sintaxis
+
+```php
+final public function btn(array $ids_css, array $clases_css, array $extra_params, string $label, string $name, string $value, int $cols = 6 , string $style = 'info', string $type='button'): array|string
+```
+
+## Parámetros
+
+- `$ids_css` (array): Arreglo que contiene los identificadores para la creación de estilos css aplicados al botón.
+
+- `$clases_css` (array): Arreglo con las clases css que se asignarán al botón.
+
+- `$extra_params` (array): Arreglo con entradas adicionales que se definirán como atributos de datos HTML en el botón.
+
+- `$label` (string): Cadena de texto que representa la etiqueta que irá en el botón.
+
+- `$name` (string): Cadena que define el nombre del botón.
+
+- `$value` (string): Cadena que define el valor del botón.
+
+- `$cols` (int, opcional): Un entero que determina el número de columnas que ocupará el botón en un grid de bootstrap. Por defecto, es 6.
+
+- `$style` (string, opcional): Una cadena que determinará la clase de estilo bootstrap a aplicar en el botón. Por defecto, es 'info'.
+
+- `$type` (string, opcional): Una cadena que especifica el tipo de botón. Los valores pueden ser 'button', 'submit' o 'reset'. Por defecto, es 'button'.
+
+## Retorno
+
+- `array`: Retorna un array si hay un error en la validación de los datos.
+
+- `string`: Retorna una cadena que es el código HTML del botón.
+
+## Ejemplo de Uso
+
+```php
+$directivas = new Directivas();
+$buttonHTML = $directivas->btn(['btnID'], ['btnClass'], ['extra' => 'params'], 'MyButton', 'myButton', 'myValue');
+
+echo $buttonHTML;
+```
+
+En este ejemplo, creará un botón con el nombre y valor 'myButton' y 'myValue' respectivamente, con la etiqueta 'MyButton', las ID de CSS y las clases CSS están definidas en los arreglos provistos, lo mismo con los parámetros extras. El resultado será un string con el código HTML del botón.
+
 # Método `valida_btn_next` - Clase `Directivas`
 
 ## Descripción
