@@ -128,3 +128,50 @@ if ($resultado === true) {
 ```
 
 En este ejemplo, se están verificando las cadenas 'Nombre' y 'JohnDoe' con el método `valida_data_base` del objeto `$directivas`. Si ninguna de las cadenas es vacía, se imprimirá el mensaje "Los datos ingresados son válidos.". En caso de que alguna cadena sea vacía, se imprimirá el mensaje "Error: " seguido de los mensajes de error retornados por la función.
+
+# Método `valida_data_label` - Clase `Directivas`
+
+Método para validar si el nombre y el lugar de reserva proporcionados no están vacíos.
+
+### Parámetros
+
+- `$name` (string): El nombre a validar. La cadena no debe ser vacía después de haber sido recortada.
+- `$place_holder` (string): El marcador de posición a validar. La cadena no debe estar vacía después de haber sido recortada.
+
+### Retorno
+
+- `true|array`: True si ambas entradas son válidas, de lo contrario, se devuelve un conjunto de información de error.
+
+### Notas
+
+Este método final está disponible desde la versión 15.1.0.
+
+### Ejemplo de uso
+
+```php
+
+final public function valida_data_label(string $name, string $place_holder): true|array
+    {
+
+        $name = trim($name);
+        if($name === ''){
+            return $this->error->error(mensaje: 'Error $name debe tener info', data: $name, es_final: true);
+        }
+        $place_holder = trim($place_holder);
+        if($place_holder === ''){
+            return $this->error->error(mensaje: 'Error $place_holder debe tener info', data: $place_holder,
+                es_final: true);
+        }
+        return true;
+    }
+
+<?php
+$resultado = $objeto->valida_data_label('Nombre Ejemplo', 'Lugar Ejemplo');
+if ($resultado === true) {
+    echo 'Los datos son válidos.';
+} else {
+    echo 'Se encontraron errores:';
+    print_r($resultado);
+}
+?>
+```
